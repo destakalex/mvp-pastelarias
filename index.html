@@ -48,6 +48,17 @@ label{font-family:system-ui;font-weight:600}input,select,textarea{width:100%;pad
 <label>Detalhes<textarea id="t" rows="3" placeholder="Para quantas pessoas? Alguma alergia?"></textarea></label>
 <a class="wa" id="w" href="#">Enviar pelo WhatsApp</a>
 <p><small>Uma página por loja: os pedidos desta pastelaria não se misturam com os de outra.</small></p></section>
+<section class="card"><h2 style="margin-top:0">Pastelaria: ligar o seu WhatsApp</h2>
+<p>Escreva o número WhatsApp da loja. As encomendas desta página passam a abrir conversa direta para esse número, sem pagar outra assinatura.</p>
+<label>Número WhatsApp da loja<input id="loja" placeholder="3519xxxxxxxx"></label>
+<button type="button" id="ligar" class="wa" style="border:none;cursor:pointer">Ligar WhatsApp da pastelaria</button>
+<p><small id="ligado"></small></p></section>
+
+<section class="card"><h2 style="margin-top:0">Resumo do pedido</h2>
+<div id="resumo" style="font-family:system-ui"></div>
+<button type="button" id="img" class="wa" style="border:none;cursor:pointer;margin-top:14px">Baixar imagem do pedido</button>
+<p><small>Imagem com a mesma cara do site, quantidade, pedidos e preços. Sem Excel nem Word.</small></p></section>
+
 <h2 id="precos">Preços de teste</h2>
 <div class="prices">
 <div class="price">Essencial<br><b>49 €</b>/mês<p>Página de encomendas + WhatsApp</p></div>
@@ -58,6 +69,7 @@ label{font-family:system-ui;font-weight:600}input,select,textarea{width:100%;pad
 </div>
 <script>
 const presets=['Bolo Rei','Bolo de aniversário','Caixa de pastelaria','Pastéis de nata (caixa)','Catering','Reserva de mesa'];
+const precos={'Bolo Rei':18,'Bolo de aniversário':35,'Caixa de pastelaria':12,'Pastéis de nata (caixa)':9,'Catering':120,'Reserva de mesa':0};
 function addRow(name='',qty=1,custom=false){
  const d=document.createElement('div');d.className='row';
  d.innerHTML=`<label>${custom?'Escreva o que quer':'Produto'}<${custom?'input':'select'} class="nm">${custom?'':presets.map(x=>`<option ${x===name?'selected':''}>${x}</option>`).join('')}</${custom?'input':'select'}></label><label>Quantidade<input class="qt" type="number" min="1" value="${qty}"></label><button type="button" title="Remover">✕</button>`;
@@ -66,11 +78,26 @@ function addRow(name='',qty=1,custom=false){
  d.querySelectorAll('input,select').forEach(e=>e.oninput=upd);
  items.appendChild(d);upd();
 }
+let numeroLoja='';
+function linhas(){return [...document.querySelectorAll('.row')].map(r=>{const nome=r.querySelector('.nm').value,q=+r.querySelector('.qt').value||0,preco=precos[nome]??0;return{nome,q,preco,total:q*preco}})}
 function upd(){
- const list=[...document.querySelectorAll('.row')].map(r=>`${r.querySelector('.qt').value}x ${r.querySelector('.nm').value}`).join(', ');
- const m=`Olá, sou ${n.value}. Quero encomendar: ${list} para ${d.value}. ${t.value}`;
- w.href='https://wa.me/?text='+encodeURIComponent(m);
+ const L=linhas(),total=L.reduce((a,x)=>a+x.total,0);
+ const list=L.map(x=>`${x.q}x ${x.nome}`).join(', ');
+ const m=`Olá, sou ${n.value}. Quero encomendar: ${list} para ${d.value}. Total estimado ${total} €. ${t.value}`;
+ w.href='https://wa.me/'+numeroLoja+'?text='+encodeURIComponent(m);
+ resumo.innerHTML='<table style="width:100%;border-collapse:collapse">'+L.map(x=>`<tr><td style="padding:8px;border-bottom:1px solid #ead9c2">${x.q}x ${x.nome}</td><td style="padding:8px;border-bottom:1px solid #ead9c2;text-align:right">${x.preco} €</td><td style="padding:8px;border-bottom:1px solid #ead9c2;text-align:right"><b>${x.total} €</b></td></tr>`).join('')+`<tr><td colspan="2" style="padding:10px"><b>Total estimado</b></td><td style="padding:10px;text-align:right"><b>${total} €</b></td></tr></table>`;
 }
+ligar.onclick=()=>{numeroLoja=loja.value.replace(/\D/g,'');ligado.textContent=numeroLoja?('WhatsApp ligado: +'+numeroLoja):'Escreva o número com indicativo, ex.: 3519xxxxxxxx';upd()};
+img.onclick=()=>{
+ const L=linhas(),total=L.reduce((a,x)=>a+x.total,0);
+ const c=document.createElement('canvas');c.width=900;c.height=220+L.length*56;
+ const x=c.getContext('2d');x.fillStyle='#f7efe3';x.fillRect(0,0,900,c.height);
+ x.fillStyle='#5f9691';x.fillRect(0,0,900,110);x.fillStyle='#fff';x.font='bold 38px Georgia';x.fillText('Pastelaria Modelo — Encomenda',40,68);
+ x.fillStyle='#33241a';x.font='26px system-ui';
+ L.forEach((l,i)=>{const y=170+i*56;x.fillText(`${l.q}x  ${l.nome}`,40,y);x.textAlign='right';x.fillText(`${l.total} €`,860,y);x.textAlign='left'});
+ x.font='bold 30px system-ui';x.fillText('Total estimado',40,c.height-40);x.textAlign='right';x.fillText(total+' €',860,c.height-40);
+ const a=document.createElement('a');a.download='pedido-pastelaria.png';a.href=c.toDataURL('image/png');a.click();
+};
 add.onclick=()=>addRow('',1,true);
 document.querySelectorAll('#n,#d,#t').forEach(e=>e.oninput=upd);
 addRow('Bolo Rei',1);addRow('Caixa de pastelaria',1);
