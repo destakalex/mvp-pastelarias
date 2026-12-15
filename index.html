@@ -1,1 +1,58 @@
-<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MVP Pastelarias e Restauração</title><style>body{font-family:system-ui;margin:0;background:#fff8ef;color:#3b2416}main{max-width:720px;margin:auto;padding:32px 20px}h1{font-size:34px}.card{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 20px #0001}a.btn{display:block;text-align:center;background:#25d366;color:#fff;padding:16px;border-radius:12px;text-decoration:none;font-weight:700}input,select,textarea{width:100%;padding:12px;margin:6px 0 14px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}</style></head><body><main><h1>Pastelaria Modelo — Setúbal</h1><p>Encomendas de bolos e catering sem filas ao telefone. Página de teste do MVP, uma loja de cada vez.</p><div class="card"><h2>Fazer encomenda</h2><label>Nome<input id="n"></label><label>Produto<select id="p"><option>Bolo de aniversário</option><option>Caixa de pastelaria</option><option>Catering</option></select></label><label>Data<input id="d" type="date"></label><label>Detalhes<textarea id="t"></textarea></label><a class="btn" id="w" href="#">Enviar pelo WhatsApp</a></div><div class="card"><h2>Como funciona</h2><p>1. Cliente encomenda aqui. 2. Loja confirma e pede sinal de 50%. 3. Levantamento na data combinada.</p></div><script>const upd=()=>{const m=`Olá, sou ${n.value}. Quero encomendar: ${p.value} para ${d.value}. ${t.value}`;w.href='https://wa.me/?text='+encodeURIComponent(m)};document.querySelectorAll('input,select,textarea').forEach(e=>e.oninput=upd);upd()</script></main></body></html>
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MVP Pastelarias e Restauração — Setúbal</title>
+<style>
+:root{--cream:#f7efe3;--ink:#33241a;--amber:#b96a1e;--green:#0e8a5f;--pink:#f6e3e8;--mint:#dff0e6}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink)}
+.wrap{max-width:980px;margin:auto;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;font-family:system-ui;font-size:14px}
+.pill{background:#2e2018;color:#fff;padding:8px 16px;border-radius:999px}.tag{background:#f3e2c7;color:var(--amber);padding:6px 12px;border-radius:999px}
+.hero{margin-top:16px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 10px 30px #5a3a1a22}
+.azulejo{height:210px;background:radial-gradient(circle at 25% 25%,#ffffff88 0 18%,transparent 19%),repeating-linear-gradient(45deg,#7fb3b0 0 26px,#5f9691 26px 52px),linear-gradient(#8fc0bc,#5f9691);position:relative}
+.azulejo:after{content:"🥐  🍰  ☕  🧁";position:absolute;inset:auto 0 18px;text-align:center;font-size:54px;letter-spacing:18px;text-shadow:0 6px 14px #0005}
+.hero-in{padding:28px}h1{font-size:42px;line-height:1.08;margin:8px 0 14px}.kicker{font-family:system-ui;color:var(--amber);font-weight:700}
+p{font-family:system-ui;line-height:1.55;color:#5b4636}.btns{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.btn{font-family:system-ui;font-weight:700;text-decoration:none;padding:15px 22px;border-radius:999px}
+.green{background:var(--green);color:#fff}.ghost{border:1.5px solid var(--amber);color:var(--amber)}
+h2{font-size:30px;margin:34px 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pain{font-family:system-ui;background:var(--pink);padding:16px;border-radius:14px}.good{background:var(--mint)}
+.card{background:#fff;border-radius:18px;padding:24px;margin:16px 0;box-shadow:0 8px 24px #5a3a1a18}
+label{font-family:system-ui;font-weight:600}input,select,textarea{width:100%;padding:13px;margin:6px 0 16px;border:1px solid #d8c8b4;border-radius:12px;font:inherit}
+.wa{display:block;text-align:center;background:#25d366;color:#fff;font-family:system-ui;font-weight:800;padding:17px;border-radius:999px;text-decoration:none}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.price{background:#fff;border-radius:16px;padding:20px;font-family:system-ui}.price b{font-size:30px}
+@media(max-width:640px){h1{font-size:32px}.grid,.prices{grid-template-columns:1fr}.azulejo{height:150px}}
+</style></head><body><div class="wrap">
+<div class="top"><span class="pill">Página de oferta</span><span class="tag">MVP de teste · sem ligações reais</span></div>
+<section class="hero"><div class="azulejo"></div><div class="hero-in">
+<div class="kicker">Para pastelarias e restauração · Setúbal e arredores</div>
+<h1>A sua pastelaria a atender encomendas mesmo com a porta fechada</h1>
+<p>Um assistente que responde no WhatsApp em segundos, qualifica o pedido, agenda, prepara o orçamento para aprovar e cobra o sinal — enquanto a sua equipa está no balcão. Soluções que economiza tempo e dinheiro.</p>
+<div class="btns"><a class="btn green" href="#encomenda">Testar agora</a><a class="btn ghost" href="#precos">Ver preços de teste</a></div>
+<p><small>Laboratório de teste: ainda sem ligações reais ao WhatsApp nem a pagamentos.</small></p>
+</div></section>
+<h2>Isto acontece na sua loja?</h2>
+<div class="grid">
+<div class="pain">✕ Mensagens a chegar fora de horas — e o cliente vai à concorrência</div>
+<div class="pain">✕ Balcão cheio, telefone a tocar, encomendas anotadas em papelinhos</div>
+<div class="pain">✕ Bolos pedidos à última hora sem sinal pago nem confirmação</div>
+<div class="pain">✕ Mesas reservadas por telefone que depois não aparecem</div>
+<div class="pain">✕ Orçamentos de catering que demoram dias a sair</div>
+<div class="pain good">✓ Com o assistente, cada mensagem vira um pedido organizado — e nenhum cliente fica sem resposta.</div>
+</div>
+<section class="card" id="encomenda"><h2 style="margin-top:0">Fazer encomenda — Pastelaria Modelo</h2>
+<label>Nome<input id="n" placeholder="O seu nome"></label>
+<label>Produto<select id="p"><option>Bolo de aniversário</option><option>Caixa de pastelaria</option><option>Catering</option><option>Reserva de mesa</option></select></label>
+<label>Data<input id="d" type="date"></label>
+<label>Detalhes<textarea id="t" rows="3" placeholder="Para quantas pessoas? Alguma alergia?"></textarea></label>
+<a class="wa" id="w" href="#">Enviar pelo WhatsApp</a>
+<p><small>Uma página por loja: os pedidos desta pastelaria não se misturam com os de outra.</small></p></section>
+<h2 id="precos">Preços de teste</h2>
+<div class="prices">
+<div class="price">Essencial<br><b>49 €</b>/mês<p>Página de encomendas + WhatsApp</p></div>
+<div class="price">Completo<br><b>89 €</b>/mês<p>+ agenda, orçamento e sinal</p></div>
+<div class="price">Pro<br><b>149 €</b>/mês<p>+ campanhas e relatórios</p></div>
+</div>
+<p><small>Preço do serviço. Custos de terceiros, como a API oficial do WhatsApp, são à parte.</small></p>
+</div>
+<script>const upd=()=>{const m=`Olá, sou ${n.value}. Quero encomendar: ${p.value} para ${d.value}. ${t.value}`;w.href='https://wa.me/?text='+encodeURIComponent(m)};document.querySelectorAll('input,select,textarea').forEach(e=>e.oninput=upd);upd()</script>
+</body></html>
